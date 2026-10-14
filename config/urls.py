@@ -4,6 +4,7 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path, re_path
 from django.views import defaults as default_views
+from django.views.generic import RedirectView
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from wagtail import urls as wagtail_urls
 from wagtail.admin import urls as wagtailadmin_urls
@@ -71,6 +72,10 @@ urlpatterns += i18n_patterns(
     path("api/v2/", api_router.urls),
     path("users/", include("core.users.urls", namespace="users")),
     path("i18n/", include("django.conf.urls.i18n")),
+    path(
+        "signup/",
+        RedirectView.as_view(pattern_name="account_login", permanent=False),
+    ),
     path("", include("allauth.urls")),
     path("", include(wagtail_urls)),
 )
